@@ -109,7 +109,7 @@ document.querySelectorAll('.tier-tabs').forEach(list => {
       btn.disabled = true; var lbl = btn.textContent; btn.textContent = T.sending;
       fetch(f.action, {method: "POST", body: new FormData(f), headers: {"Accept": "application/json"}})
         .then(function (r) { return r.json(); })
-        .then(function (j) { if (!j.ok) throw 0; msg.textContent = T.ok; msg.hidden = false; f.reset(); })
+        .then(function (j) { if (!j.ok) throw 0; msg.textContent = f.dataset.ok || T.ok; msg.hidden = false; f.reset(); })
         .catch(function () { msg.textContent = T.fail; msg.hidden = false; })
         .finally(function () { btn.disabled = false; btn.textContent = lbl; msg.setAttribute("tabindex", "-1"); msg.focus(); });
     });
